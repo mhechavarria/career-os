@@ -10,8 +10,9 @@ narrative, impact history, and CV tailoring — so you never have to reconstruct
 your achievements from scratch during a job search again.
 
 > **This is a template.** It ships with blank skeletons and an AI intake guide.
-> Click **"Use this template"** (or fork), then let an AI agent interview you and
-> fill it in.
+> Click **"Use this template"** and make your copy **private**, then let an AI agent
+> interview you and fill it in. Do not fork it to hold your data: a fork of a public
+> repository is public too.
 
 ## Why Career OS exists
 
@@ -72,10 +73,11 @@ lock-in, no export button to beg for.
 
 ### 1. Create your own copy
 
-Click **Use this template → Create a new repository** (recommended), or clone:
+Click **Use this template → Create a new repository**, choose **Private**, and clone
+your copy:
 
 ```bash
-git clone https://github.com/mhechavarria/career-os.git my-career-os
+git clone https://github.com/<you>/my-career-os.git
 cd my-career-os
 ```
 
@@ -143,6 +145,8 @@ resemblance to real people or companies is coincidental.)*
 ```text
 career-os/
 ├── AGENT.md             # AI intake instructions — start here
+├── AGENTS.md            # What an agent loads by itself; CLAUDE.md imports it
+├── starter/             # Sources of Mi-carrera.zip, the no-terminal LinkedIn starter
 ├── sources/             # Optional: seed material (old CV, LinkedIn) for Phase 0
 ├── profile/             # Identity and positioning (about, headline, skills, ...)
 ├── experience/          # One file per role

@@ -1,0 +1,16 @@
+MI CARRERA
+
+Necesitás la app de Claude para Windows y un plan pago (Pro o superior).
+
+Para empezar
+1. Actualizá la app de Claude.
+2. Extraé el ZIP una sola vez en C:\Users\TU-USUARIO\Mi-carrera
+3. Abrí Claude y entrá en Code. Elegí Local y después la carpeta Mi-carrera,
+   sin entrar en ninguna carpeta de adentro (tampoco en .claude).
+4. Abajo tiene que decir Mi-carrera y Accept edits. Elegí el modelo Sonnet.
+5. En una sesión nueva, escribí: Quiero hacer mi primer LinkedIn
+
+Para terminar, escribí: Guardemos por hoy
+Después copiá la carpeta Mi-carrera a un pendrive o a tu nube personal.
+
+Para volver, abrí la misma carpeta y escribí: Sigamos

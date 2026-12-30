@@ -54,8 +54,13 @@ jobs:
             echo "__EOF__"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Build the starter ZIP
+        run: python3 maintainers/build_starter.py dist/Mi-carrera.zip
+
       - name: Create release
         uses: softprops/action-gh-release@v3
         with:
           name: ${{ github.ref_name }}
           body: ${{ steps.changelog.outputs.notes }}
+          files: dist/Mi-carrera.zip
+          fail_on_unmatched_files: true
