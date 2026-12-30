@@ -49,7 +49,7 @@ mean for a template repo.
   order of the questions, the writing rules and the hand-off for publishing, and fills in a
   blank profile where each section carries its own approval status. `examples/sample-accountant/`
   is a fictional accountant for rehearsing it, with planted data that must not reach the files.
-  (#PENDING)
+  (#67)
 - **`AGENTS.md` and `CLAUDE.md` at the root.** `AGENT.md` is not a name agents load by
   themselves, so pointing one at the repository started nothing. The new files send it to the
   intake, the starter or `CONTRIBUTING.md`. (#65)
