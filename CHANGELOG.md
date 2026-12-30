@@ -45,6 +45,11 @@ mean for a template repo.
   the agent's memory stay inside the folder, a file-only save skill closes each session,
   and the shipped settings remove command, web and app tools. `maintainers/build_starter.py`
   builds it from an explicit list and the release workflow attaches it. (#65)
+- **The starter interviews the user and writes their LinkedIn profile.** A new skill sets the
+  order of the questions, the writing rules and the hand-off for publishing, and fills in a
+  blank profile where each section carries its own approval status. `examples/sample-accountant/`
+  is a fictional accountant for rehearsing it, with planted data that must not reach the files.
+  (#67)
 - **`AGENTS.md` and `CLAUDE.md` at the root.** `AGENT.md` is not a name agents load by
   themselves, so pointing one at the repository started nothing. The new files send it to the
   intake, the starter or `CONTRIBUTING.md`. (#65)

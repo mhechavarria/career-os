@@ -19,6 +19,8 @@ FILES = {
     "LEEME.txt": "LEEME.txt",
     "settings.template.json": ".claude/settings.json",
     "save.template.md": ".claude/skills/career-os-starter-save/SKILL.md",
+    "linkedin.template.md": ".claude/skills/career-os-starter-linkedin/SKILL.md",
+    "profile.template.md": ".claude/skills/career-os-starter-linkedin/profile-template.md",
 }
 
 

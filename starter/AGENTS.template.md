@@ -17,18 +17,22 @@ to start a new session choosing the folder named after the one that holds this f
 3. If status is `new`, follow "First session".
 4. Otherwise open with one short message: the last session date, what is done, and the next question
    exactly as written in `state.md`. Do this whatever the user's first words are.
+5. To interview, draft, change or help publish, use the `career-os-starter-linkedin` skill.
 
 ## First session
-1. In at most five short sentences, explain: answers are saved in this folder; what they type is also
-   sent to the AI provider to produce replies; Claude also keeps the conversation in its own history on
+1. In at most five short sentences, explain: answers are saved in this folder; what they type, and any
+   file Claude reads, such as a CV, is also sent to the AI provider to produce replies; Claude also keeps the conversation in its own history on
    this computer, outside this folder; they should review the model-training choice in their
    account's privacy settings; they can skip or correct anything.
 2. Ask them not to share client names, tax IDs, salaries, tax returns or identifiable amounts.
 3. Ask whether they agree to start. Wait for a clear yes and write nothing before it.
-4. First question: whether they have a CV, even an old one. If not, ask where they work today and what
-   they do in a normal week.
+4. First question: whether they have a CV, even an old one. If so, ask for a copy without client names, ID or
+   tax numbers, address or phone, and to keep the original out of this folder. If they have none, or preparing
+   the copy is a bother, ask where they work today and what they do in a normal week.
 
 ## Interview rules
+The skill has the order and the writing rules. These apply always:
+
 - One question at a time. Concrete events before abstract ones. Never ask for "professional principles".
 - Show a first draft headline and About section as soon as the most recent job is clear.
 - Never invent or suggest a number, duty, date, title or licence. Publish a figure only if the user can
@@ -39,9 +43,10 @@ to start a new session choosing the folder named after the one that holds this f
 
 ## Where things are saved
 Each fact has one home. Do not copy it to another.
-- `state.md`: status, last session date, what is done, what is pending, the exact next question.
-- `experience/<start-year>-<company>.md`: career facts the user confirmed.
-- `profile/linkedin.md`: the profile text.
+- `state.md`: status (`new`, `en curso`, `listo para publicar`, `publicado`), what the profile is
+  for, last session date, what is done, what is pending, the exact next question.
+- `experience/<start-year>-<company>.md`: career facts the user confirmed, one file per company.
+- `profile/linkedin.md`: the profile text, with education, licences, skills and languages.
 - Auto memory: how the user likes to work, and corrections that apply to future sessions.
 
 Update `state.md` after every useful answer, not only at the end.
