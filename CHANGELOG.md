@@ -41,6 +41,15 @@ mean for a template repo.
   skill that is shared across every project. Linked from a new README **Upgrading** section.
   (#44)
 
+### Changed
+- **Dependencies:** WeasyPrint floor raised to 70.0; `ruff` 0.17.5, `pytest` 9.2.0 and
+  `pymarkdownlnt` 0.9.42 pinned for development. Supersedes #51, #60, #63 and #64. (#66)
+
+### Fixed
+- **CI and the Linux install steps work on Ubuntu 26.04.** They installed `libgdk-pixbuf2.0-0`,
+  which that release no longer ships, so both PDF jobs failed before rendering anything.
+  WeasyPrint no longer needs it. (#66)
+
 ## [1.7.0] — 2026-08-10
 
 ### Added
