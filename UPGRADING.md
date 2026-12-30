@@ -43,8 +43,8 @@ that changed neither. Copy files instead.
 | Path | Who owns it |
 | --- | --- |
 | `profile/` · `experience/` · `impacts/` · `cv/` · `applications/` · `jds/` · `companies/` · `sources/` · `lessons.md` | **Yours.** Never take an upstream version. |
-| `scripts/` · `templates/` · `tests/` · `examples/` · `flywheel/` · `maintainers/` · `.github/` · `ruff.toml` · `requirements.txt` · `requirements-dev.txt` | Framework. Safe to take wholesale. |
-| `AGENT.md` · `README.md` · `CHANGELOG.md` | Framework, but commonly customized. Diff before taking. |
+| `scripts/` · `templates/` · `tests/` · `examples/` · `flywheel/` · `starter/` · `maintainers/` · `.github/` · `ruff.toml` · `requirements.txt` · `requirements-dev.txt` | Framework. Safe to take wholesale. |
+| `AGENT.md` · `AGENTS.md` · `CLAUDE.md` · `README.md` · `CHANGELOG.md` | Framework, but commonly customized. Diff before taking. |
 
 ## The procedure
 

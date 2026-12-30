@@ -1,0 +1,16 @@
+{
+  "model": "sonnet",
+  "autoMemoryDirectory": "~/Mi-carrera/memory",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Bash",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch",
+      "mcp__*"
+    ],
+    "disableAutoMode": "disable"
+  }
+}

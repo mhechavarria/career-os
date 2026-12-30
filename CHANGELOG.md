@@ -40,8 +40,18 @@ mean for a template repo.
   exists, so the guide has the reader locate it first and diff rather than overwrite a global
   skill that is shared across every project. Linked from a new README **Upgrading** section.
   (#44)
+- **`Mi-carrera.zip`, a starter for people who have never used a terminal.** Spanish, for the
+  Claude desktop app on Windows: extract one folder, open it, write one sentence. Progress and
+  the agent's memory stay inside the folder, a file-only save skill closes each session,
+  and the shipped settings remove command, web and app tools. `maintainers/build_starter.py`
+  builds it from an explicit list and the release workflow attaches it. (#65)
+- **`AGENTS.md` and `CLAUDE.md` at the root.** `AGENT.md` is not a name agents load by
+  themselves, so pointing one at the repository started nothing. The new files send it to the
+  intake, the starter or `CONTRIBUTING.md`. (#65)
 
 ### Changed
+- **README no longer suggests forking to hold personal data**, because forks of a public
+  repository are public. It asks for a private copy instead. (#65)
 - **Dependencies:** WeasyPrint floor raised to 70.0; `ruff` 0.17.5, `pytest` 9.2.0 and
   `pymarkdownlnt` 0.9.42 pinned for development. Supersedes #51, #60, #63 and #64. (#66)
 

@@ -5,6 +5,11 @@ cutting releases, repo chores. They are not part of the career-intake workflow
 and you never need them to build your own CV. (The user-facing toolchain lives
 in [`scripts/`](../scripts/).)
 
+## `build_starter.py`
+
+Builds `Mi-carrera.zip` from [`starter/`](../starter/README.md). `release.yml` runs it on every
+release and attaches the result.
+
 ## `prepare_release.py`
 
 Finalizes a release locally so a bad cut fails on your machine instead of after
