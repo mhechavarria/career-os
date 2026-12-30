@@ -192,7 +192,7 @@ single most common setup snag. Install them for your OS:
   ```bash
   sudo apt-get install -y python3-venv python3-pip \
     libpango-1.0-0 libpangocairo-1.0-0 \
-    libgdk-pixbuf2.0-0 libffi-dev shared-mime-info
+    libffi-dev shared-mime-info
   ```
 
 - **macOS (Homebrew):**
