@@ -9,6 +9,8 @@ mean for a template repo.
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-30
+
 ### Added
 - **`maintainers/prepare_release.py` refuses to cut a release whose notes are incomplete.**
   Phase 1 now reads the PR numbers off every squash-merge subject since the last tag
@@ -328,7 +330,8 @@ mean for a template repo.
 - Project governance: MIT license, contribution guide, code of conduct, security
   policy, PR/issue templates, Dependabot, and CI (lint · test · PDF render).
 
-[Unreleased]: https://github.com/mhechavarria/career-os/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/mhechavarria/career-os/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/mhechavarria/career-os/compare/v1.7.0...v2.0.0
 [1.7.0]: https://github.com/mhechavarria/career-os/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/mhechavarria/career-os/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/mhechavarria/career-os/compare/v1.4.0...v1.5.0
