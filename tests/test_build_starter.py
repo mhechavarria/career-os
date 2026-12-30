@@ -154,6 +154,12 @@ def test_root_entry_files_load_for_both_agents():
     assert len(root.encode()) < 32 * 1024
 
 
+def test_readme_links_the_zip_under_the_name_the_release_uses():
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r"releases/latest/download/([^)\s]+)", readme)
+    assert links and set(links) == {bs.ZIP_NAME}
+
+
 def test_release_workflow_builds_then_attaches_the_zip():
     path = REPO / ".github/workflows/release.yml"
     steps = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"]["release"]["steps"]

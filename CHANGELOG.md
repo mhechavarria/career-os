@@ -44,7 +44,8 @@ mean for a template repo.
   Claude desktop app on Windows: extract one folder, open it, write one sentence. Progress and
   the agent's memory stay inside the folder, a file-only save skill closes each session,
   and the shipped settings remove command, web and app tools. `maintainers/build_starter.py`
-  builds it from an explicit list and the release workflow attaches it. (#65)
+  builds it from an explicit list and the release workflow attaches it. The README links to
+  the latest one. (#65)
 - **The starter interviews the user and writes their LinkedIn profile.** A new skill sets the
   order of the questions, the writing rules and the hand-off for publishing, and fills in a
   blank profile where each section carries its own approval status. `examples/sample-accountant/`
@@ -53,14 +54,36 @@ mean for a template repo.
 - **`AGENTS.md` and `CLAUDE.md` at the root.** `AGENT.md` is not a name agents load by
   themselves, so pointing one at the repository started nothing. The new files send it to the
   intake, the starter or `CONTRIBUTING.md`. (#65)
+- **`furthest_stage` in the application frontmatter.** `stage` moves back on a rejection, so an
+  application that had reached an interview looked as if it never had. `scripts/pipeline_report.py`
+  now computes conversion rates from whichever of the two fields is further along. It also
+  accepts a `draft` stage, listed as not submitted and left out of the rates, and warns about
+  stage names it does not know. (#47)
 
 ### Changed
+- **Generated PDFs carry the candidate's name.** `scripts/generate_cv.py` writes
+  `<your-name>-<cv-stem>.pdf`, with the name read from the CV, unless the file name already
+  starts with it. `--output` still wins.
+  `scripts/new_application.py` uses that same file instead of a second PDF named after the
+  company. (#46)
+- **Breaking: `scripts/new_application.py` writes `tech_keyword_coverage` instead of
+  `keyword_coverage`.** A dashboard that queries the old key needs the new one: see
+  [`UPGRADING.md`](https://github.com/mhechavarria/career-os/blob/v2.0.0/UPGRADING.md#upgrading-to-v200). (#46)
 - **README no longer suggests forking to hold personal data**, because forks of a public
   repository are public. It asks for a private copy instead. (#65)
 - **Dependencies:** WeasyPrint floor raised to 70.0; `ruff` 0.17.5, `pytest` 9.2.0 and
-  `pymarkdownlnt` 0.9.42 pinned for development. Supersedes #51, #60, #63 and #64. (#66)
+  `pymarkdownlnt` 0.9.42 pinned for development. Supersedes #45, #51, #60, #63 and #64. (#66)
 
 ### Fixed
+- **Two causes of applications missing from the pipeline report.** A company name with a colon and
+  a space produced frontmatter that could not be read, and so did a byte-order mark at the start of the
+  file, which some Windows editors add. Both dropped the application from every count with no
+  error. New applications are written safely; files that already have the colon need quotes, as
+  [`UPGRADING.md`](https://github.com/mhechavarria/career-os/blob/v2.0.0/UPGRADING.md#upgrading-to-v200) explains. (#47, #48)
+- **`scripts/jd_gap.py` reports a job description with no recognised keywords as not
+  measurable.** It used to print 0% coverage and "full coverage" together. (#48)
+- **A CV for `Ann` saved as `anna-staff.md` gets its own prefix.** The start of `anna` was taken
+  for the name, so the PDF kept the name that Anna's would have. (#48)
 - **CI and the Linux install steps work on Ubuntu 26.04.** They installed `libgdk-pixbuf2.0-0`,
   which that release no longer ships, so both PDF jobs failed before rendering anything.
   WeasyPrint no longer needs it. (#66)
