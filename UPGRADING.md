@@ -141,6 +141,58 @@ after:
 sha256sum cv/master.md lessons.md profile/*.md
 ```
 
+## Upgrading to v2.0.0
+
+This is a major version because one field of the application files changed its name. Take the scripts and
+their dependencies. If you edited a script, diff it first, as in
+[the last section](#if-you-customized-a-framework-file):
+
+```bash
+git fetch template --tags
+git archive v2.0.0 scripts requirements.txt | tar -x
+pip install -r requirements.txt
+```
+
+If you kept this repository's CI, take these too. The old ones look for PDFs under the old name and fail:
+
+```bash
+git archive v2.0.0 .github/workflows/ci.yml examples/run_pipeline.py | tar -x
+```
+
+Three things behave differently afterwards:
+
+- **PDF names.** A CV now renders to `<your-name>-<cv-stem>.pdf`, unless the file name already starts with
+  your name. PDFs you already have keep their names,
+  and older applications still point to them in `cv_pdf`.
+- **Keyword coverage.** New applications store it as `tech_keyword_coverage`. In your own
+  `applications/pipeline.md`, change `keyword_coverage` to that name. Applications created before the
+  upgrade show an empty column until you rename the key in them too.
+- **Conversion rates.** New applications have a `furthest_stage` field: move it forward when a round takes
+  place, and leave it alone after a rejection. It takes `applied`, `phone-screen`, `technical`,
+  `system-design`, `take-home`, `onsite`, `offer` or `placed`. An older application that is already closed
+  counts only as applied until you add the field by hand.
+
+Applications created before the upgrade can still be missing from the report if a value contains a colon
+followed by a space, and a value can lose the text that follows a space and a `#`. This lists the usual
+cases:
+
+```bash
+grep -nE "^[a-z_]+: ([^\"'].*(: | #)|#)" applications/*.md
+```
+
+Put the value of each one in double quotes, for example `company: "Acme: Europe"`. If the value already
+contains double quotes, write each of them as `\"`: `company: "Acme \"Labs\": Europe"`.
+
+`AGENTS.md` and `CLAUDE.md` are new at the root. If you already have either one, do not extract it over
+yours: read the new version with `git show v2.0.0:AGENTS.md` and copy what you want. If you have neither:
+
+```bash
+git archive v2.0.0 AGENTS.md CLAUDE.md | tar -x
+```
+
+You do not need to update `starter/` or `maintainers/`, which serve this repository. If you kept the CI, keep
+the `maintainers/` and `tests/` you already have: it checks both.
+
 ## Upgrading to v1.7.0
 
 The whole release is framework-only. For a typical instance, one command plus the

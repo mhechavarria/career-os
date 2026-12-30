@@ -14,6 +14,13 @@ your achievements from scratch during a job search again.
 > interview you and fill it in. Do not fork it to hold your data: a fork of a public
 > repository is public too.
 
+**Only want your first LinkedIn profile?** Download
+[`Mi-carrera.zip`](https://github.com/mhechavarria/career-os/releases/latest/download/Mi-carrera.zip),
+a starter in Spanish for the Claude desktop app on Windows. No Git, GitHub or terminal, but it needs a
+paid Claude plan.
+
+**¿Solo quieres tu primer perfil de LinkedIn?** Descarga el ZIP y sigue las instrucciones de `LEEME.txt`.
+
 ## Why Career OS exists
 
 Most people document their careers exactly when it's hardest: mid–job search,
