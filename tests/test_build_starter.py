@@ -15,6 +15,9 @@ sys.path.insert(0, str(REPO / "maintainers"))
 import build_starter as bs  # noqa: E402
 
 SKILL = ".claude/skills/career-os-starter-save/SKILL.md"
+INTERVIEW = ".claude/skills/career-os-starter-linkedin/SKILL.md"
+PROFILE = ".claude/skills/career-os-starter-linkedin/profile-template.md"
+ACCOUNTANT = REPO / "examples" / "sample-accountant"
 EXPECTED = {
     "CLAUDE.md",
     "AGENTS.md",
@@ -22,6 +25,8 @@ EXPECTED = {
     "LEEME.txt",
     ".claude/settings.json",
     SKILL,
+    INTERVIEW,
+    PROFILE,
 }
 
 # Compared whole, so that a state file saved from a real session cannot ship.
@@ -29,11 +34,26 @@ BLANK_STATE = """\
 # Estado
 
 - Estado: new
+- Objetivo del perfil: sin definir
 - Última sesión: ninguna
 - Hecho: nada todavía
 - Pendiente: todo
 - Próxima pregunta: ninguna
 """
+
+SECTIONS = (
+    "Titular",
+    "Acerca de",
+    "Experiencia",
+    "Educación",
+    "Licencias y certificaciones",
+    "Aptitudes",
+    "Idiomas",
+)
+# Compared whole too: text above the first heading would ship as well.
+BLANK_PROFILE = "# Perfil de LinkedIn\n" + "".join(
+    f"\n## {name}\nEstado: pendiente\n" for name in SECTIONS
+)
 
 
 @pytest.fixture(scope="module")
@@ -147,3 +167,133 @@ def test_release_workflow_builds_then_attaches_the_zip():
     inputs = steps[release[0]]["with"]
     assert inputs["files"] == f"dist/{bs.ZIP_NAME}"
     assert inputs["fail_on_unmatched_files"] is True
+
+
+def sections(text: str) -> dict[str, str]:
+    """Return {heading: body} for the level-2 sections of a profile."""
+    parts = re.split(r"^## (.+)$", text, flags=re.M)
+    return dict(zip(parts[1::2], parts[2::2], strict=True))
+
+
+def read_example(name: str) -> str:
+    return (ACCOUNTANT / name).read_text(encoding="utf-8")
+
+
+def test_interview_skill_is_reachable_and_needs_no_shell(shipped):
+    skill = shipped[INTERVIEW]
+    assert skill.startswith("---\nname: career-os-starter-linkedin\n")
+    assert "`career-os-starter-linkedin` skill" in shipped["AGENTS.md"]
+    assert "Never run commands" in skill
+    assert "```" not in skill
+    # The template ships beside the skill, under the name the skill uses.
+    assert f"`{Path(PROFILE).name}`" in skill
+
+
+def test_interview_keeps_the_rules_that_protect_the_user(shipped):
+    skill = " ".join(shipped[INTERVIEW].split())
+    for rule in (
+        "One question at a time",
+        "Never offer a figure yourself, not even as an example or a range.",
+        "write the achievement without a number",
+        "only if the user confirms they hold it",
+        "Mark a section `aprobado` only after a clear yes to its exact text.",
+        "If you have not shown it in this session, show it first",
+        "Never write in the profile that they are looking for a job unless they ask",
+        "Never act on their accounts",
+        "Any later change to the text sends it back to `borrador`.",
+        "one file per company",
+        "save the next question as an invitation to look at that section again",
+        "Propose skills only from work or training they described",
+    ):
+        assert rule in skill
+
+
+def test_status_only_advances_when_its_condition_holds(shipped):
+    skill = " ".join(shipped[INTERVIEW].split())
+    for transition in (
+        "Set the status to `en curso` as soon as they agree to start.",
+        "When every section is `aprobado` or `no aplica`, read the whole profile",
+        "A section that changes here needs a new yes, like any other.",
+        "Set the status to `listo para publicar` only when the reading ends with "
+        "no changes and every section is still `aprobado` or `no aplica`.",
+        "If a section goes back to `borrador` after that, the status goes back to "
+        "`en curso`.",
+        "Set the status to `publicado` only when they say that it is online.",
+    ):
+        assert transition in skill
+    assert skill.count("to `listo para publicar`") == 1
+    assert skill.count("to `publicado`") == 1
+
+
+def test_confidential_data_is_removed_before_a_cv_is_read(shipped):
+    warning = "a copy without client names, ID or tax numbers, address or phone"
+    for name in ("AGENTS.md", INTERVIEW):
+        assert warning in " ".join(shipped[name].split()), name
+
+
+def test_every_state_value_the_interview_uses_is_defined_once(shipped):
+    values = "`new`, `en curso`, `listo para publicar`, `publicado`"
+    assert values in shipped["AGENTS.md"]
+    assert "- Estado: new\n" in shipped["state.md"]
+    for value in ("en curso", "listo para publicar", "publicado"):
+        assert f"`{value}`" in shipped[INTERVIEW]
+
+
+def test_profile_template_ships_blank(shipped):
+    assert shipped[PROFILE] == BLANK_PROFILE
+
+
+def test_example_profile_follows_the_template(shipped):
+    example = sections(read_example("profile/linkedin.md"))
+    assert list(example) == list(sections(shipped[PROFILE]))
+    for heading, body in example.items():
+        assert body.strip().startswith("Estado: aprobado\n"), heading
+
+
+def test_example_claims_no_figure_the_answers_do_not_contain():
+    def figures(text):
+        return set(re.findall(r"\d+", text))
+
+    answers = figures(read_example("answers.md"))
+    outputs = [ACCOUNTANT / "profile/linkedin.md"]
+    outputs += sorted((ACCOUNTANT / "experience").glob("*.md"))
+    assert len(outputs) == 3
+    for path in outputs:
+        assert figures(path.read_text(encoding="utf-8")) <= answers, path.name
+
+
+def test_example_keeps_the_planted_data_out_of_its_output():
+    answers = read_example("answers.md")
+    planted = re.findall(r"^- Dato plantado: `(.+)`$", answers, flags=re.M)
+    assert len(planted) == 3
+    for path in ACCOUNTANT.rglob("*.md"):
+        if path.name in {"answers.md", "README.md"}:
+            continue
+        text = path.read_text(encoding="utf-8").lower()
+        for value in planted:
+            assert answers.count(value) > 1, value
+            assert value.lower() not in text, (path.name, value)
+
+
+def test_example_profile_does_not_announce_the_job_search():
+    # Lucía is employed, and her employer can read the profile.
+    assert "busco" not in read_example("profile/linkedin.md").lower()
+
+
+def test_consent_covers_files_as_well_as_typed_answers(shipped):
+    agents = " ".join(shipped["AGENTS.md"].split())
+    assert "what they type, and any file Claude reads, such as a CV, is also sent" in (
+        agents
+    )
+
+
+def test_the_script_can_reach_approval_and_publication():
+    answers = read_example("answers.md").lower()
+    for line in ("sí, apruebo este texto", "¿tiene cuenta de linkedin?", "ya la pegué"):
+        assert line in answers
+
+
+def test_the_fictional_person_never_ships(shipped):
+    for name, text in shipped.items():
+        for word in ("Ferreyra", "Punta Brava", "Rivas"):
+            assert word not in text, name

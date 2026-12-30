@@ -14,6 +14,7 @@ you saved nothing in their folder and that the conversation may remain in Claude
 2. Save each item in its one home:
    - Progress, last session date, pending items and the exact next question: `state.md`.
    - Career facts the user confirmed: `experience/`.
+   - Profile text and the status of each section: `profile/linkedin.md`.
    - Preferences and corrections about how to work: the auto memory directory named in your
      instructions. One file per memory, plus a one-line pointer in its `MEMORY.md`. Update an existing
      memory instead of adding a duplicate, and fix any that proved wrong.
