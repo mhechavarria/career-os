@@ -9,6 +9,8 @@ mean for a template repo.
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-31
+
 ### Fixed
 - **The starter no longer drops what a CV says without asking.** After a break, a course listed in
   the CV was skipped and its section marked as not applicable. The agent is now told to save the
@@ -348,7 +350,8 @@ mean for a template repo.
 - Project governance: MIT license, contribution guide, code of conduct, security
   policy, PR/issue templates, Dependabot, and CI (lint · test · PDF render).
 
-[Unreleased]: https://github.com/mhechavarria/career-os/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/mhechavarria/career-os/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/mhechavarria/career-os/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/mhechavarria/career-os/compare/v1.7.0...v2.0.0
 [1.7.0]: https://github.com/mhechavarria/career-os/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/mhechavarria/career-os/compare/v1.5.0...v1.6.0
