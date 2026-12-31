@@ -9,6 +9,8 @@ mean for a template repo.
 
 ## [Unreleased]
 
+## [2.0.2] — 2026-12-31
+
 ### Fixed
 - **The starter asks what each company does.** The interview could reach the first draft with only the
   company's name, so the profile had no context for the job. The agent is now told to ask for every job. (#70)
@@ -362,7 +364,8 @@ mean for a template repo.
 - Project governance: MIT license, contribution guide, code of conduct, security
   policy, PR/issue templates, Dependabot, and CI (lint · test · PDF render).
 
-[Unreleased]: https://github.com/mhechavarria/career-os/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/mhechavarria/career-os/compare/v2.0.2...HEAD
+[2.0.2]: https://github.com/mhechavarria/career-os/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/mhechavarria/career-os/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/mhechavarria/career-os/compare/v1.7.0...v2.0.0
 [1.7.0]: https://github.com/mhechavarria/career-os/compare/v1.6.0...v1.7.0
