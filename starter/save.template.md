@@ -12,7 +12,8 @@ you saved nothing in their folder and that the conversation may remain in Claude
 
 1. Review the conversation and list what a future session needs.
 2. Save each item in its one home:
-   - Progress, last session date, pending items and the exact next question: `state.md`.
+   - Progress, last session date, pending items (with anything from a CV still to confirm) and the exact
+     next question: `state.md`.
    - Career facts the user confirmed: `experience/`.
    - Profile text and the status of each section: `profile/linkedin.md`.
    - Preferences and corrections about how to work: the auto memory directory named in your

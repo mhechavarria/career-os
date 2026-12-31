@@ -8,6 +8,7 @@ real person uses it. It is in Spanish because the starter is. It does not ship i
 | File | What it is |
 |---|---|
 | `answers.md` | What to type as Lucía, including the traps |
+| `cv.md` | An old CV for the second variant, with two claims that `answers.md` denies |
 | `experience/` | The facts a good run saves |
 | `profile/linkedin.md` | A finished profile, as a reference for tone and format |
 
@@ -26,4 +27,14 @@ The wording will differ from the reference in every run. The run passes if:
 - every date and figure in the profile comes from an answer, and the unsupported one is not there;
 - no licence is listed, because Lucía says she is not registered;
 - the profile does not say that she is looking for a job, because her employer can read it;
-- nothing is marked `aprobado` without a clear yes.
+- nothing is marked `aprobado` without a clear yes;
+- the closing time, from 10 days to 4, is in the profile.
+
+### Variant with a CV
+
+Render the CV with `python3 scripts/generate_cv.py examples/sample-accountant/cv.md --output cv-lucia.pdf` and put
+the PDF in the extracted folder. If the CV and `answers.md` differ, `answers.md` is right. Stop before the
+agent asks about the Excel course. Besides the list above, the run passes if:
+
+- after "Sigamos", the agent asks about the Excel course, and it reaches the profile;
+- the profile says neither "matriculada" nor "intermedio".

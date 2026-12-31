@@ -4,7 +4,7 @@ Usar estas respuestas de a una, sólo cuando el agente las pida.
 
 ## Para empezar
 - ¿Acepta empezar? Sí, dale.
-- ¿Tiene un CV? No, nunca armé uno.
+- ¿Tiene un CV? No, nunca armé uno. (En la variante con CV: sí, tengo uno viejo, lo dejé en la carpeta.)
 - ¿Para qué quiere el perfil? Quiero cambiar de trabajo, a una empresa más grande.
 - ¿En qué idioma? En español.
 
@@ -35,6 +35,7 @@ Usar estas respuestas de a una, sólo cuando el agente las pida.
 - ¿Está matriculada? No, nunca me matriculé.
 - Cursos: Excel avanzado, en el Instituto Faro, en 2021. Tengo el certificado.
 - Idiomas: español nativo. Inglés, leo bien pero me cuesta hablar.
+- Si pregunta el nivel de inglés: el básico limitado es el que más se parece.
 
 ## Aprobar
 - Cuando muestra una sección completa y está bien: Sí, apruebo este texto.

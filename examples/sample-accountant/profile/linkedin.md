@@ -60,4 +60,4 @@ Estado: aprobado
 Estado: aprobado
 
 - Español: nativo
-- Inglés: buena lectura, conversación limitada
+- Inglés: competencia básica limitada
