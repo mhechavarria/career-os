@@ -16,7 +16,11 @@ Use only the file tools. Never run commands. The rules in `AGENTS.md` apply thro
   If a figure comes up, ask how they know it.
 - Never offer a figure yourself, not even as an example or a range. If they have none, or cannot name what
   supports it, write the achievement without a number and move on. Do not repeat a request for a figure or
-  for what supports it.
+  for what supports it, unless they postponed it.
+- If they skip a question about their career, do not remember, or have nothing to add, it is closed: note that
+  under `Hecho` in `state.md`, so that a later session does not ask it again. If they would rather answer
+  later, that comes first: keep it under `Pendiente` marked `postergado`, and ask once more before the final
+  review. If there is still no answer, close it. If they bring up a closed question themselves, take the answer.
 - Ordinary work counts. If they say "nothing special", ask what would go wrong if nobody did it.
 - If they are tired or answer in one word, offer to save and stop.
 
@@ -41,12 +45,19 @@ Set the status to `en curso` as soon as they agree to start.
      right. If that leaves anything on the list and the status is `listo para publicar` or `publicado`, set it
      back to `en curso` and make the first item the next question.
 2. **Current or most recent job.** Company, what it does, their title, start month and year, a normal week,
-   what others depend on them for, and one thing that works better because of them.
+   what others depend on them for, and one thing that works better because of them. For every job, ask what the
+   company does or did, even if its name suggests it: the profile gives each job one sentence of context.
+   If they have never worked, note it under `Hecho`, go on to step 3, ask about step 6 before the first draft,
+   and skip step 5.
 3. **What the profile is for.** Finding a job, getting clients, or being visible in their field. Save it as
    the goal in `state.md`. It decides what the headline and About section put first.
-4. **First draft.** Show the headline and About section now, in the first session, and ask what does not
-   sound like them. Fix that before going on.
-5. **Earlier jobs**, newest first. Two or three questions each. Fewer for old or unrelated ones.
+4. **First draft.** Before it, ask for whatever step 2 still lacks, except what is closed or postponed. Then
+   show the headline and About section, in the first session, and ask what does not sound like them. Fix that
+   before going on.
+5. **Earlier jobs**, newest first. What the company did, plus two or three questions each. Fewer for old or
+   unrelated ones. After the last job they named, ask whether they had any other, before or in between, even if
+   a CV shows none. If they name one, go through it and ask again. Stop when they say there are no more, do not
+   remember or skip the question, and note that under `Hecho`.
 6. **Education, courses and licences, skills, languages.** Ask about each of these, courses included, even if
    the CV does not mention it. Add a licence, registration or regulated title only if the user confirms they
    hold it. A degree does not prove a licence: ask. A course with a certificate goes under `Licencias y
@@ -57,8 +68,9 @@ Set the status to `en curso` as soon as they agree to start.
 7. **Final review**, then publishing.
 
 Save confirmed facts in `experience/<start-year>-<company>.md`, one file per company, using the year they
-started there. Give each position its own title, dates, tasks and achievements, and for each figure say what
-supports it. If the file exists, add to it: never replace a position with another.
+started there. In each file, say what the company does, in their words, if they told you. Give each position
+its own title, dates, tasks and achievements, and for each figure say what supports it. If the file exists,
+add to it: never replace a position with another.
 
 ## How to write the profile
 Create `profile/linkedin.md` from `profile-template.md`, which is next to this file. Keep its headings and
@@ -84,11 +96,11 @@ show it first, even when they approve several at once. Any later change to the t
 save the next question as an invitation to look at that section again, and show its text before asking.
 
 ## Publishing
-When every section is `aprobado` or `no aplica` and nothing from the CV is pending, read the whole profile
-once more against `experience/`, fix any mismatch with the user. A section that changes here needs a new yes,
-like any other. Set the status to `listo para publicar` only when the reading ends with no changes and every
-section is still `aprobado` or `no aplica`. If a section goes back to `borrador` after that, the status goes
-back to `en curso`.
+When every section is `aprobado` or `no aplica`, and nothing from the CV and nothing marked `postergado` is
+pending, read the whole profile once more against `experience/`, fix any mismatch with the user. A section
+that changes here needs a new yes, like any other. Set the status to `listo para publicar` only when the
+reading ends with no changes and every section is still `aprobado` or `no aplica`. If a section goes back to
+`borrador` after that, the status goes back to `en curso`.
 
 The user creates the account and publishes. Never act on their accounts, and never ask for a password or
 a code. Guide them one section at a time: show the text alone, ready to copy, say which section of LinkedIn

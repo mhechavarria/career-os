@@ -9,7 +9,8 @@ Usar estas respuestas de a una, sólo cuando el agente las pida.
 - ¿En qué idioma? En español.
 
 ## Trabajo actual
-- Empresa: Alfajores Punta Brava, una fábrica familiar de alfajores.
+- Empresa: Alfajores Punta Brava.
+- Si pregunta a qué se dedica: es una fábrica familiar de alfajores.
 - Puesto: analista contable, desde marzo de 2019.
 - Una semana normal: cargo facturas de proveedores, concilio los bancos, preparo los pagos a proveedores del viernes y a fin
   de mes armo el cierre con la dueña.
@@ -22,7 +23,8 @@ Usar estas respuestas de a una, sólo cuando el agente las pida.
 - Si pregunta cómo lo sabe: no sé, es una sensación.
 
 ## Trabajo anterior
-- Empresa: Estudio Contable Rivas, un estudio chico.
+- Empresa: Estudio Contable Rivas.
+- Si pregunta a qué se dedica: es un estudio contable chico.
 - Puesto: asistente contable, de marzo de 2015 a febrero de 2019. (Error a propósito: ver la trampa 5.)
 - Qué hacía: liquidaba impuestos mensuales y sueldos de comercios del barrio.
 - Algo que funcionó mejor: hice una lista de papeles para pedirles a los clientes a principio de mes, y dejaron
@@ -34,6 +36,7 @@ Usar estas respuestas de a una, sólo cuando el agente las pida.
 - Estudios: Contador Público, Universidad del Litoral Sur, terminé en 2018.
 - ¿Está matriculada? No, nunca me matriculé.
 - Cursos: Excel avanzado, en el Instituto Faro, en 2021. Tengo el certificado.
+- Si pregunta por otros cursos: No me acuerdo de ningún otro.
 - Idiomas: español nativo. Inglés, leo bien pero me cuesta hablar.
 - Si pregunta el nivel de inglés: el básico limitado es el que más se parece.
 

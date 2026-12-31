@@ -9,6 +9,18 @@ mean for a template repo.
 
 ## [Unreleased]
 
+### Fixed
+- **The starter asks what each company does.** The interview could reach the first draft with only the
+  company's name, so the profile had no context for the job. The agent is now told to ask for every job. (#70)
+- **It asks whether there was any other job**, until the user says there are no more, does not remember or
+  skips the question. A job missing from the CV could go unnoticed. (#70)
+- **A question without an answer is noted.** A later session is told not to ask it again, unless the user
+  chose to answer it later. (#70)
+
+### Changed
+- **`LEEME.txt` explains how to come back another day.** The Claude app can reopen the last conversation, and
+  the card did not say to start a new session. (#70)
+
 ## [2.0.1] — 2026-12-31
 
 ### Fixed
