@@ -218,8 +218,8 @@ def test_status_only_advances_when_its_condition_holds(shipped):
     skill = " ".join(shipped[INTERVIEW].split())
     for transition in (
         "Set the status to `en curso` as soon as they agree to start.",
-        "When every section is `aprobado` or `no aplica` and nothing from the CV is "
-        "pending, read the whole profile",
+        "When every section is `aprobado` or `no aplica`, and nothing from the CV and "
+        "nothing marked `postergado` is pending, read the whole profile",
         "A section that changes here needs a new yes, like any other.",
         "Set the status to `listo para publicar` only when the reading ends with "
         "no changes and every section is still `aprobado` or `no aplica`.",
@@ -371,8 +371,72 @@ def test_an_improvement_without_a_figure_gets_one_question(shipped):
         "how much it changed."
     ) in skill
     # What changed, how much and how they know are already three questions.
-    assert "Do not repeat a request for a figure or for what supports it." in skill
+    assert (
+        "Do not repeat a request for a figure or for what supports it, unless they "
+        "postponed it."
+    ) in skill
     assert "third time" not in skill
+
+
+def test_every_job_gets_its_context_before_the_first_draft(shipped):
+    skill = " ".join(shipped[INTERVIEW].split())
+    for rule in (
+        # The company name was once taken as enough, so the profile had no context.
+        "For every job, ask what the company does or did, even if its name suggests it",
+        "4. **First draft.** Before it, ask for whatever step 2 still lacks, except what "
+        "is closed or postponed. Then show the headline",
+        "If they have never worked, note it under `Hecho`, go on to step 3, ask about "
+        "step 6 before the first draft, and skip step 5.",
+        "In each file, say what the company does, in their words, if they told you.",
+    ):
+        assert rule in skill
+
+
+def test_the_search_for_other_jobs_ends_only_when_the_user_ends_it(shipped):
+    skill = " ".join(shipped[INTERVIEW].split())
+    # The step applies to everyone, not only when a CV lists earlier jobs.
+    assert (
+        "5. **Earlier jobs**, newest first. What the company did, plus two or three "
+        "questions each. Fewer for old or unrelated ones. After the last job they named, ask whether they had any other, before or in "
+        "between, even if a CV shows none. If they name one, go through it and ask "
+        "again. Stop when they say there are no more, do not remember or skip the "
+        "question, and note that under `Hecho`."
+    ) in skill
+
+
+def test_an_unanswered_question_is_closed_unless_it_is_postponed(shipped):
+    skill = " ".join(shipped[INTERVIEW].split())
+    assert (
+        "If they skip a question about their career, do not remember, or have nothing "
+        "to add, it is closed: note that under `Hecho` in `state.md`, so that a later "
+        "session does not ask it again. If they would rather answer later, that comes first: keep it "
+        "under `Pendiente` marked `postergado`, and ask once more before the final "
+        "review. If there is still no answer, close it. If they bring up a closed question themselves, take the answer."
+    ) in skill
+
+
+def test_the_card_explains_how_to_come_back(shipped):
+    # The app reopens the last conversation, and by then the folder has subfolders.
+    # Compared whole: only the + button was seen to start a new session.
+    back = shipped["LEEME.txt"].split("Para volver otro día\n")[1].split("\n\n")[0]
+    assert " ".join(back.split()) == (
+        "1. Abrí Claude y entrá en Code. Puede aparecer la conversación anterior: no "
+        "sigas ahí. "
+        "2. Creá una sesión nueva con el botón + que está al lado de Mi-carrera. La "
+        "conversación tiene que estar vacía. "
+        "3. Fijate que diga Mi-carrera, y no una carpeta de adentro, y también Accept "
+        "edits y Sonnet. "
+        "4. Escribí: Sigamos"
+    )
+
+
+def test_the_script_keeps_apart_what_the_agent_has_to_ask():
+    answers = read_example("answers.md")
+    # Volunteering these would hide an agent that never asks.
+    assert "- Empresa: Alfajores Punta Brava.\n" in answers
+    assert "- Empresa: Estudio Contable Rivas.\n" in answers
+    assert answers.count("- Si pregunta a qué se dedica: ") == 2
+    assert "- Si pregunta por otros cursos: " in answers
 
 
 def test_consent_covers_files_as_well_as_typed_answers(shipped):

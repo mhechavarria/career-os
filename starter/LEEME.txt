@@ -13,4 +13,14 @@ Para empezar
 Para terminar, escribí: Guardemos por hoy
 Después copiá la carpeta Mi-carrera a un pendrive o a tu nube personal.
 
-Para volver, abrí la misma carpeta y escribí: Sigamos
+Para volver otro día
+1. Abrí Claude y entrá en Code. Puede aparecer la conversación anterior:
+   no sigas ahí.
+2. Creá una sesión nueva con el botón + que está al lado de Mi-carrera.
+   La conversación tiene que estar vacía.
+3. Fijate que diga Mi-carrera, y no una carpeta de adentro, y también
+   Accept edits y Sonnet.
+4. Escribí: Sigamos
+
+En la pantalla vas a ver nombres de archivos, números y botones en inglés, como
+Undo o Save. No hace falta que los uses.
