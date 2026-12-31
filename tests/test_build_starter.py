@@ -218,7 +218,8 @@ def test_status_only_advances_when_its_condition_holds(shipped):
     skill = " ".join(shipped[INTERVIEW].split())
     for transition in (
         "Set the status to `en curso` as soon as they agree to start.",
-        "When every section is `aprobado` or `no aplica`, read the whole profile",
+        "When every section is `aprobado` or `no aplica` and nothing from the CV is "
+        "pending, read the whole profile",
         "A section that changes here needs a new yes, like any other.",
         "Set the status to `listo para publicar` only when the reading ends with "
         "no changes and every section is still `aprobado` or `no aplica`.",
@@ -281,9 +282,97 @@ def test_example_keeps_the_planted_data_out_of_its_output():
             assert value.lower() not in text, (path.name, value)
 
 
+def test_the_sample_cv_exercises_what_a_cv_can_get_wrong():
+    cv, answers = read_example("cv.md"), read_example("answers.md")
+    # A course that was once lost after a break, and two claims the answers deny.
+    assert "Excel avanzado, Instituto Faro, 2021" in cv
+    assert "Excel avanzado, en el Instituto Faro, en 2021" in answers
+    assert "matriculada" in cv and "nunca me matriculé" in answers
+    assert "inglés intermedio" in cv and "me cuesta hablar" in answers
+    profile = read_example("profile/linkedin.md").lower()
+    assert "matriculada" not in profile and "intermedio" not in profile
+
+
 def test_example_profile_does_not_announce_the_job_search():
     # Lucía is employed, and her employer can read the profile.
     assert "busco" not in read_example("profile/linkedin.md").lower()
+
+
+def test_nothing_in_a_cv_is_dropped_without_asking(shipped):
+    # A resumed session no longer remembers the CV, so the list has to be saved.
+    skill = " ".join(shipped[INTERVIEW].split())
+    for rule in (
+        "Right after reading it, list under `Pendiente` in `state.md` every job, study, "
+        "course, licence, skill and language it mentions, without confidential data, "
+        "because a later session will not remember the CV.",
+        "Take an item off the list only when the user confirms, corrects, discards or "
+        "skips it.",
+        "**Education, courses and licences, skills, languages.** Ask about each of "
+        "these, courses included, even if the CV does not mention it.",
+        "Use `no aplica` only after asking, when the user says they have nothing for "
+        "that section or do not want it, or when they skip everything in it.",
+    ):
+        assert rule in skill
+    agents = " ".join(shipped["AGENTS.md"].split())
+    assert "what is pending (with anything from a CV still to confirm)" in agents
+    assert (
+        "Progress, last session date, pending items (with anything from a CV still to "
+        "confirm) and the exact next question: `state.md`."
+    ) in " ".join(shipped[SKILL].split())
+
+
+def test_a_cv_item_leaves_the_list_only_once_its_outcome_is_saved(shipped):
+    skill = " ".join(shipped[INTERVIEW].split())
+    for rule in (
+        "Before taking off a confirmed or corrected item, write it in `experience/` or "
+        "in its section of the profile.",
+        "Note a discarded or skipped item under `Hecho` as left out, and keep it out "
+        "of the profile.",
+        "If they would rather see it later, keep it on the list marked `postergado` "
+        "and ask once more before the final review; if they skip it again, it is left "
+        "out.",
+        "If skipped items leave a section empty, ask whether to leave that section out. "
+        "If they agree or skip that too, mark it `no aplica`.",
+    ):
+        assert rule in skill
+
+
+def test_a_later_cv_reopens_the_interview_without_repeating_it(shipped):
+    skill = " ".join(shipped[INTERVIEW].split())
+    for rule in (
+        "If they share a CV later, whether it is the first or another one, list only "
+        "what is new or contradicts what is saved, and do not ask again about the rest.",
+        "never ask for it again, unless a CV contradicts it.",
+        "What is saved stands until the user says which one is right.",
+        "If that leaves anything on the list and the status is `listo para publicar` "
+        "or `publicado`, set it back to `en curso` and make the first item the next "
+        "question.",
+    ):
+        assert rule in skill
+
+
+def test_courses_and_language_levels_have_a_place_in_the_profile(shipped):
+    skill = " ".join(shipped[INTERVIEW].split())
+    assert (
+        "A course with a certificate goes under `Licencias y certificaciones`; one "
+        "without it goes under `Educación`."
+    ) in skill
+    # LinkedIn takes a level from a list, not a free description.
+    assert (
+        "For each language, agree on the closest of LinkedIn's five levels and write "
+        "that level"
+    ) in skill
+
+
+def test_an_improvement_without_a_figure_gets_one_question(shipped):
+    skill = " ".join(shipped[INTERVIEW].split())
+    assert (
+        "If they say something improved and give no figure, ask once whether they know "
+        "how much it changed."
+    ) in skill
+    # What changed, how much and how they know are already three questions.
+    assert "Do not repeat a request for a figure or for what supports it." in skill
+    assert "third time" not in skill
 
 
 def test_consent_covers_files_as_well_as_typed_answers(shipped):

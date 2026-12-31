@@ -9,6 +9,26 @@ mean for a template repo.
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-31
+
+### Fixed
+- **The starter no longer drops what a CV says without asking.** After a break, a course listed in
+  the CV was skipped and its section marked as not applicable. The agent is now told to save the
+  jobs, studies, courses, licences, skills and languages in a CV as pending until the user confirms,
+  corrects, discards or skips each one, and to ask before leaving a section out. A CV shared later
+  adds only new or conflicting items, and reopens a profile that was ready or published if any of
+  them is still to be settled. (#69)
+- **The interview asks how much something improved.** When the user described an improvement
+  without a figure, the agent could move on and lose it. It now asks once, without suggesting
+  a number. (#69)
+- **Languages are written with a level LinkedIn offers.** The profile could end with a free
+  description that has no match in LinkedIn's list, and the level was left for the moment of
+  publishing. (#69)
+
+### Added
+- **A sample CV for rehearsing the starter**, in `examples/sample-accountant/cv.md`, with a course
+  to ask about and two claims the script denies. It does not ship in the ZIP. (#69)
+
 ## [2.0.0] — 2026-12-30
 
 ### Added
@@ -330,7 +350,8 @@ mean for a template repo.
 - Project governance: MIT license, contribution guide, code of conduct, security
   policy, PR/issue templates, Dependabot, and CI (lint · test · PDF render).
 
-[Unreleased]: https://github.com/mhechavarria/career-os/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/mhechavarria/career-os/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/mhechavarria/career-os/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/mhechavarria/career-os/compare/v1.7.0...v2.0.0
 [1.7.0]: https://github.com/mhechavarria/career-os/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/mhechavarria/career-os/compare/v1.5.0...v1.6.0

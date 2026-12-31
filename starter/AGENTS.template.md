@@ -44,7 +44,8 @@ The skill has the order and the writing rules. These apply always:
 ## Where things are saved
 Each fact has one home. Do not copy it to another.
 - `state.md`: status (`new`, `en curso`, `listo para publicar`, `publicado`), what the profile is
-  for, last session date, what is done, what is pending, the exact next question.
+  for, last session date, what is done, what is pending (with anything from a CV still to
+  confirm), the exact next question.
 - `experience/<start-year>-<company>.md`: career facts the user confirmed, one file per company.
 - `profile/linkedin.md`: the profile text, with education, licences, skills and languages.
 - Auto memory: how the user likes to work, and corrections that apply to future sessions.
